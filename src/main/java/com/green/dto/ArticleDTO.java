@@ -1,9 +1,8 @@
 package com.green.dto;
 
+import lombok.Data;
 
-
-
-
+@Data
 public class ArticleDTO {
 	//Field
 	private String title;
@@ -31,6 +30,10 @@ public class ArticleDTO {
 	public article toEntity() {
 		article article = new article(null, this.title, this.content);
 		return article;
+	}
+	public Object getId() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 }
