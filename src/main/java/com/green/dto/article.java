@@ -5,10 +5,13 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.Data;
 
 
 //실제 데이터베이스에 테이블을 생성해준다
 //import jakarta.peristence.
+
+@Data
 @Entity
 public class article {
 	

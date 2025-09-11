@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src = "https://code.jquery.com/jquery.min.js"></script>
+
+</head>
+<body>
+
+<h2>article restApi Test</h2>
+	<ul>
+		<li><a id = "getlist" href ="/api/articles">목록조회</a></li>
+		<li><a id = "get" href ="/api/articles/2">목록한개조회</a></li>
+		<li><a id = "post" href ="/api/articles/2">추가</a></li>
+		<li><a id = "patch" href ="/api/articles/2">수정</a></li>
+		<li><a id = "delete" href ="/api/articles/2">삭제</a></li>
+	</ul>
+<h3>결과</h3>
+<div id = "result" ></div>
+
+
+
+<script>
+	function makeTable(list){
+		let table = '<table class ="table table-striped mx-auto" style = "width:90%">'
+		table += '<tr class = "table-dark">';
+		table += '<td>#</td>';
+		table += '<td>title</td>';
+		table += '<td>content</td>';
+		table += '</tr>';
+		
+		list.forEach(function(article){
+			table += `<tr>`
+			table += `<td>${article.id}</td>`
+			table += `<td>${article.title}</td>`
+			table += `<td>${article.content}</td>`
+			table += `</tr>`
+		})
+		table += '</table>';
+		return table;	
+	}
+</script>
+<script>
+	const aEls = document.querySelectorAll('a') //a 태그 배열
+	const resultEl = document.querySelector('#result') //a 태그 배열
+	//for(let i = 0; i <aEls.length; i++)
+	aEls.forEach(function (a){
+			a.onclick = function(event){
+				event.preventDefault(); // a tag의 기본이벤트를 취소
+				event.stopPropagation(); // 이벤트 버블링을 중지 
+				console.log(a);
+				//alert(a.innerHTML);
+				switch(a.id){
+				case 'getlist':
+					//api controller 실행데이터 받아온다(fetch)
+					fetch(a.href)
+					.then(response => response.json())
+					.then(list => {
+						console.log(list)
+						resultEl.innerHTML = makeTable(list);
+					})
+					.then(error => console.log(error))
+					break;
+				}
+			}
+		})
+</script>
+
+
+
+
+</body>
+</html>
