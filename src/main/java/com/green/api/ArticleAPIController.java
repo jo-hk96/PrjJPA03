@@ -111,6 +111,33 @@ public class ArticleAPIController {
 		}
 		
 	}
+	//3줄의 데이터
+	/*
+	 * [ 
+	 * {"title" : "시간예약" , "content" : "1420"},
+	 *  {"title" : "영화지정" , "content" :
+	 * "케데헌"}, {"title" : "자리 지정" , "content" : "A2"} 
+	 * ]
+	 */
+	// /api/transaction-test1
+	//3개의 데이터를 받아서 서비스에 저장결과를 받는다.
+	@PostMapping("/api/transaction-test1")
+	public ResponseEntity<List<article>> transaction1(@RequestBody List<ArticleDTO> dtos){
+		List <article> creatList = articleService.createArticleList(dtos);
+		
+		System.out.println(creatList);
+		return null;
+	}
 	
 	
+	@PostMapping("/api/transaction-test2")
+	public ResponseEntity<List<article>> transaction2(@RequestBody List<ArticleDTO> dtos){
+		List <article> creatList = articleService.createArticleList2(dtos);
+		
+		System.out.println(creatList);
+		return null;
+	}
+		
 }
+	
+	

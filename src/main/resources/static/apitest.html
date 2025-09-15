@@ -139,9 +139,9 @@
 		    });
 		}
 
-	
-	aEls.forEach(function (a){
-			a.onclick = function(event){
+		
+		aEls.forEach(function (a){
+				a.onclick = function(event){
 				event.preventDefault(); // a tag의 기본이벤트를 취소
 				event.stopPropagation(); // 이벤트 버블링을 중지 
 				console.log(a.id);
@@ -192,8 +192,9 @@
 						   
 						    .then(data => {
 					        console.log('추가 성공!', data);
-					        alert('게시글이 성공적으로 추가되었습니다.');
+					        alert('게시글번호:' + idEl.value + '이 성공적으로 추가되었습니다.');
 					        
+					        //삭제 후 fetchList() 함수 호출 
 					        return fetchList();
 					    	})
 					    	.catch(error => {

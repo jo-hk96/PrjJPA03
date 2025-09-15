@@ -1,10 +1,12 @@
 package com.green.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.green.dto.ArticleDTO;
 import com.green.dto.article;
@@ -20,9 +22,9 @@ public class ArticleService {
 	
 	
 	//게시글 목록
-	public List<article> getList(){
+	public Iterable<article> getList(){
 	
-	List<article> arList = articleRepository.findAll();
+	Iterable<article> arList = articleRepository.findAll();
 	return arList;
 	
 	}	
@@ -84,6 +86,57 @@ public class ArticleService {
 		articleRepository.deleteById(delId);
 		
 	}
+
+	
+	//실패케이스 :예약 처리
+	//테스트 :TalendAPI 로 테스트
+	//오류가 있어 모두 저장되면 안됨 ->전부취소
+	public List<article> createArticleList(List<ArticleDTO> dtos) {
+		//1.넘어온 DTO 들을 Article 엔티티 묶음으로 변환
+		List<article> articleList = new ArrayList<>();
+		for (ArticleDTO dto  : dtos ) {
+			article article = dto.toEntity();
+			articleList.add(article);
+		}
+		
+		//2.db에 반복저장
+		for(article article : articleList) {
+			articleRepository.save(article);
+		}
+		//강제로 에러 발생 - 찾다가 없으면 예외발생 (id - 1)
+		articleRepository.findById(-1L).orElseThrow(
+				() -> new IllegalArgumentException("결제실패"));
+		
+		
+		return null;
+	}
+	
+	
+	//결제취소성공케이스 :예약 처리
+	//테스트 :TalendAPI 로 테스트
+	//오류가 있어 모두 저장되면 안됨 ->전부취소
+	//@Transactional : 두작업을 하나의 작업으로 묶어서 하나라도 실패하면 실행안댐 
+	@Transactional 
+	public List<article> createArticleList2(List<ArticleDTO> dtos) {
+		//1.넘어온 DTO 들을 Article 엔티티 묶음으로 변환
+		List<article> articleList = new ArrayList<>();
+		for (ArticleDTO dto  : dtos ) {
+			article article = dto.toEntity();
+			articleList.add(article);
+		}
+		
+		//2.db에 반복저장
+		for(article article : articleList) {
+			articleRepository.save(article);
+		}
+		//강제로 에러 발생 - 찾다가 없으면 예외발생 (id - 1)
+		articleRepository.findById(-1L).orElseThrow(
+				() -> new IllegalArgumentException("결제실패"));
+		
+		
+		return null;
+	}
+	
 	
 	
 	

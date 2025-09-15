@@ -12,7 +12,4 @@ import com.green.dto.article;
 @Repository
 public interface ArticleRepository extends CrudRepository<article , Long> {
 	
-	
-	@Override
-	List<article> findAll();
 }
